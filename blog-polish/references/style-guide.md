@@ -100,10 +100,10 @@ frontmatter（`title`、`date`、`tags`、`isShowComments`、`publish` 等）不
 
 ## 配图占位示例
 
-herdr 一文"架构"节若需概念图（已有 mermaid 架构图时不再重复加）：
+每篇文章概览图的写法（对应 Transformer 架构概览样图：顶部标题、主体分栏架构、侧栏图例/关键点/符号说明、底部示例与图表）：
 
 ```
-[[generateimage:一位管家站在多块终端屏幕前，手持手机接收任务通知，屏幕上显示不同状态的任务卡片]]
+[[generateimage:文章概览图《Transformer 架构》：顶部大标题"Transformer 架构"与副标题"Encoder-Decoder 结构"；主体左右分栏画 Encoders 与 Decoders 两组模块（Multi-Head Attention、Masked Multi-Head Attention、Cross Attention、Feed Forward Network、Layer Normalization）及箭头与残差连接；左侧栏放图例、关键点说明、符号说明；底部画词嵌入、位置编码、概率分布柱状图与词序列示例 the cat sat on the mat，手绘技术笔记风格信息图，白色背景，黑色手写体大标题与中英文标注，圆角方框模块配细黑手绘线条与箭头/虚线连接，淡蓝、淡绿、淡红、淡黄低饱和度色块区分模块分组，竖版构图，图文分区清晰，大量留白，像手绘学习笔记]]
 ```
 
-要求：具体主体 + 场景，逗号分隔短语；不写风格词（text-to-image 统一套"蓝图手稿风"）；不要求画面渲染文字；避免真实人物和知名 IP。
+要求：`<画面内容>，<固定风格段>`，逗号分隔短语，风格段逐字复用（见 SKILL.md「提示词写法」）；**内容取自正文、画面元素能在文中找到出处**（对应具体概念、比喻、例子或小结要点，不画泛化的科技感装饰图）；不要求渲染长段文字，只用短标题/短标签；角色用卡通 2D 可爱风格（圆润的机器人、Q 版线条小人、简笔卡通人物、原创动画角色），不出现具体人物、真人写实形象、真实姓名与知名 IP。
