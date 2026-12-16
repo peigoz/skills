@@ -88,15 +88,46 @@ b content
 
 ## 5. Mermaid 图表与数学公式
 
-流程、架构、时序、状态流转直接写 mermaid 代码块（零生成成本，优先级高于 AI 配图，见 SKILL.md 的配图策略）。除流程图外还支持时序图 `sequenceDiagram`、甘特图 `gantt`、状态图 `stateDiagram-v2`、类图、饼图等 Mermaid 原生类型：
+结构、流程、分类、决策、时序、状态流转直接写 mermaid 代码块（零生成成本；范本里这类图全用 mermaid，AI 手绘信息图只用于开头场景图与概览图，见 SKILL.md 的配图策略）。除流程图外还支持时序图 `sequenceDiagram`、甘特图 `gantt`、状态图 `stateDiagram-v2`、类图、饼图等 Mermaid 原生类型。
+
+**范本写法**（来自《关于Agent上下文压缩的一些事》《谈谈我对Agent的理解》，照这个风格画）：
+
+- 节点文字用中文短语，方框标签必须加引号 `["..."]`，多行用 `<br/>` 换行；
+- 判断用菱形 `{"..."}`，分支加标签 `-->|不够|`；方向按语义选 `flowchart LR / TD / TB`；
+- 不写 `style` / `classDef`，配色交给 VitePress 主题；
+- 每张图紧跟说明它的段落，一段流程/分类配一张图。
+
+````md
+```mermaid
+graph LR
+    A["上下文接近阈值"] --> B["Layer1 Microcompact：清理旧工具结果"]
+    B --> C{"空间够了？"}
+    C -->|不够| D["Layer2 Snip：砍掉老消息"]
+    C -->|够了| G["继续对话"]
+```
+````
+
+````md
+```mermaid
+flowchart LR
+    M["Memory"] --> T["按时效性"]
+    T --> T1["长期记忆<br/>user / feedback / project / reference"]
+    T --> T2["短期记忆<br/>当前 session、TTL 过期、队列 FIFO"]
+```
+````
 
 ````md
 ```mermaid
 sequenceDiagram
-    客户端->>服务端: 请求
-    服务端-->>客户端: 响应
+    participant Main as 主循环
+    participant Fork as Fork 子线程
+    Main->>Fork: Fork 子线程处理待压缩消息
+    Note over Main: 主循环继续响应用户
+    Fork-->>Main: 返回摘要
 ```
 ````
+
+纯文本示意（prompt 模板、压缩后的消息结构等）用 ```txt 代码块，范本里两篇都这么用。
 
 数学公式不是 Mermaid，由 `markdown-it-mathjax3` 单独渲染：行内用 `$a \ne 0$`，块级用 `$$ ... $$`：
 
