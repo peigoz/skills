@@ -88,46 +88,52 @@ b content
 
 ## 5. Mermaid 图表与数学公式
 
-结构、流程、分类、决策、时序、状态流转直接写 mermaid 代码块（零生成成本；范本里这类图全用 mermaid，AI 手绘信息图只用于开头场景图与概览图，见 SKILL.md 的配图策略）。除流程图外还支持时序图 `sequenceDiagram`、甘特图 `gantt`、状态图 `stateDiagram-v2`、类图、饼图等 Mermaid 原生类型。
+结构、流程、分类、决策、时序、状态流转直接写 mermaid 代码块（零生成成本）。正文里的流程/分类优先用 mermaid；AI 手绘信息图只用于开头场景图与概览图，见 SKILL.md 的配图策略。除流程图外还支持时序图 `sequenceDiagram`、甘特图 `gantt`、状态图 `stateDiagram-v2`、类图、饼图等 Mermaid 原生类型。
 
-**范本写法**（来自《关于Agent上下文压缩的一些事》《谈谈我对Agent的理解》，照这个风格画）：
+**推荐写法**（照这个风格画）：
 
 - 节点文字用中文短语，方框标签必须加引号 `["..."]`，多行用 `<br/>` 换行；
-- 判断用菱形 `{"..."}`，分支加标签 `-->|不够|`；方向按语义选 `flowchart LR / TD / TB`；
+- 判断用菱形 `{"..."}`，分支加标签 `-->|是|`；方向按语义选 `flowchart LR / TD / TB`；
 - 不写 `style` / `classDef`，配色交给 VitePress 主题；
 - 每张图紧跟说明它的段落，一段流程/分类配一张图。
 
 ````md
 ```mermaid
 graph LR
-    A["上下文接近阈值"] --> B["Layer1 Microcompact：清理旧工具结果"]
-    B --> C{"空间够了？"}
-    C -->|不够| D["Layer2 Snip：砍掉老消息"]
-    C -->|够了| G["继续对话"]
+    A["请求到达"] --> B["查本地缓存"]
+    B --> C{"命中？"}
+    C -->|是| G["返回结果"]
+    C -->|否| D["查分布式缓存"]
+    D --> E{"命中？"}
+    E -->|否| F["回源数据库并回填缓存"]
+    F --> G
 ```
 ````
 
 ````md
 ```mermaid
 flowchart LR
-    M["Memory"] --> T["按时效性"]
-    T --> T1["长期记忆<br/>user / feedback / project / reference"]
-    T --> T2["短期记忆<br/>当前 session、TTL 过期、队列 FIFO"]
+    M["缓存"] --> T["按层级"]
+    T --> T1["本地缓存<br/>进程内、浏览器"]
+    T --> T2["分布式缓存<br/>Redis、Memcached"]
 ```
 ````
 
 ````md
 ```mermaid
 sequenceDiagram
-    participant Main as 主循环
-    participant Fork as Fork 子线程
-    Main->>Fork: Fork 子线程处理待压缩消息
-    Note over Main: 主循环继续响应用户
-    Fork-->>Main: 返回摘要
+    participant C as 客户端
+    participant S as 服务端
+    participant D as 数据库
+    C->>S: 发起请求
+    S->>D: 查询数据
+    Note over S: 处理超时与重试
+    D-->>S: 返回结果
+    S-->>C: 响应
 ```
 ````
 
-纯文本示意（prompt 模板、压缩后的消息结构等）用 ```txt 代码块，范本里两篇都这么用。
+纯文本示意（模板、协议字段、消息结构等）用 ```txt 代码块。
 
 数学公式不是 Mermaid，由 `markdown-it-mathjax3` 单独渲染：行内用 `$a \ne 0$`，块级用 `$$ ... $$`：
 
