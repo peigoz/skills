@@ -148,20 +148,30 @@ async function genQwen() {
 // ---------- 保存 ----------
 const buffers = await (provider === "qwen" ? genQwen() : genOpenAI());
 
-const slug =
-  prompt
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 40)
-    .replace(/-+$/, "") || "image";
+// 文件名前缀：只取提示词里的英文/数字词，连字符连接
+// - 相邻重复词去重：agent-agent -> agent
+// - 超过 40 字符时整词丢弃，不截断单词（...-knowle -> 丢掉 knowle）
+function slugify(prompt, max = 40) {
+  const words = prompt.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean);
+  const kept = [];
+  for (const w of words) {
+    if (kept.length && kept[kept.length - 1] === w) continue;
+    if ((kept.length ? `${kept.join("-")}-${w}` : w).length > max) break;
+    kept.push(w);
+  }
+  return kept.join("-") || "image";
+}
+
+const slug = slugify(prompt);
 const d = new Date();
 const p2 = (x) => String(x).padStart(2, "0");
 const stamp = `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}`;
 
 mkdirSync(opts.out, { recursive: true });
 buffers.forEach((buf, i) => {
-  const path = join(opts.out, `${slug}-${stamp}-${i + 1}.${format}`);
+  // 只在一次生成多张时加序号，避免同名覆盖
+  const idx = buffers.length > 1 ? `-${i + 1}` : "";
+  const path = join(opts.out, `${slug}-${stamp}${idx}.${format}`);
   writeFileSync(path, buf);
   console.log(path);
 });

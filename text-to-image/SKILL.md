@@ -13,6 +13,8 @@ node scripts/generate.mjs "<中文提示词>"
 
 脚本成功时把每张图保存到 `--out` 目录（默认 `./generated-images/`），路径逐行打印到 stdout。
 
+文件名格式：`<slug>-<YYYYMMDD-HHMMSS>[-序号].<ext>`。slug 取提示词中的英文/数字词，去掉相邻重复词（agent-agent → agent），超出 40 字符时整词丢弃而不是截断。
+
 ## 厂商选择
 
 `--provider openai|qwen`，或用环境变量 `T2I_PROVIDER` 常驻设置，缺省 `openai`。用户表达偏好（如"用通义/千问生成"）时传 `--provider qwen`；两边密钥都有而用户没说，就用默认值，不要反复追问。
