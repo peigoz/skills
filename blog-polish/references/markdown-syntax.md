@@ -88,7 +88,7 @@ b content
 
 ## 5. Mermaid 图表与数学公式
 
-结构、流程、分类、决策、时序、状态流转直接写 mermaid 代码块（零生成成本）。正文里的流程/分类优先用 mermaid；AI 手绘信息图只用于开头场景图与概览图，见 SKILL.md 的配图策略。除流程图外还支持时序图 `sequenceDiagram`、甘特图 `gantt`、状态图 `stateDiagram-v2`、类图、饼图等 Mermaid 原生类型。
+流程、决策、时序、状态流转优先写 mermaid 代码块（零生成成本）；知识点小结、知识点分类、小知识点概览等可用 AI 手绘信息图（`[[generateimage:...]]`），见 SKILL.md 的配图策略。除流程图外还支持时序图 `sequenceDiagram`、甘特图 `gantt`、状态图 `stateDiagram-v2`、类图、饼图等 Mermaid 原生类型。
 
 **推荐写法**（照这个风格画）：
 
