@@ -11,7 +11,7 @@ description: 用 OpenAI gpt-image 或阿里云百炼 Qwen-Image 模型从文字�
 node scripts/generate.mjs "<中文提示词>"
 ```
 
-脚本成功时把每张图保存到 `--out` 目录（默认 `./generated-images/`），路径逐行打印到 stdout。
+脚本成功时把每张图保存到 `--out` 目录（默认 `./generated-images/`）下按日期建的子目录 `YYYY-MM-DD/`（如 `generated-images/2026-12-23/`），路径逐行打印到 stdout。
 
 文件名格式：`<slug>-<YYYYMMDD-HHMMSS>[-序号].<ext>`。slug 取提示词中的英文/数字词，去掉相邻重复词（agent-agent → agent），超出 40 字符时整词丢弃而不是截断。
 

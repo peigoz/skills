@@ -167,11 +167,13 @@ const d = new Date();
 const p2 = (x) => String(x).padStart(2, "0");
 const stamp = `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}`;
 
-mkdirSync(opts.out, { recursive: true });
+// 按日期分子目录，避免同目录堆太多文件
+const outDir = join(opts.out, `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`);
+mkdirSync(outDir, { recursive: true });
 buffers.forEach((buf, i) => {
   // 只在一次生成多张时加序号，避免同名覆盖
   const idx = buffers.length > 1 ? `-${i + 1}` : "";
-  const path = join(opts.out, `${slug}-${stamp}${idx}.${format}`);
+  const path = join(outDir, `${slug}-${stamp}${idx}.${format}`);
   writeFileSync(path, buf);
   console.log(path);
 });
