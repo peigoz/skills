@@ -150,11 +150,12 @@ const buffers = await (provider === "qwen" ? genQwen() : genOpenAI());
 
 // 文件名前缀：只取提示词里的英文/数字词，连字符连接
 // - 相邻重复词去重：agent-agent -> agent
-// - 超过 40 字符时整词丢弃，不截断单词（...-knowle -> 丢掉 knowle）
-function slugify(prompt, max = 40) {
+// - 最多 5 个单词，超过 30 字符时整词丢弃，不截断单词（...-knowle -> 丢掉 knowle）
+function slugify(prompt, max = 30, maxWords = 5) {
   const words = prompt.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean);
   const kept = [];
   for (const w of words) {
+    if (kept.length >= maxWords) break;
     if (kept.length && kept[kept.length - 1] === w) continue;
     if ((kept.length ? `${kept.join("-")}-${w}` : w).length > max) break;
     kept.push(w);
