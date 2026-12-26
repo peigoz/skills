@@ -2,8 +2,8 @@
 /**
  * 文生图统一入口，支持两个厂商：
  *   openai -> gpt-image 系列（默认 gpt-image-2.5-sunburst，支持 webp/jpeg/quality）
- *   qwen   -> 阿里云百炼 Qwen-Image 系列（默认 qwen-image-3.0，另有 qwen-image-3.0-pro /
- *             qwen-image-2.1-pro / qwen-image-2.1-turbo / qwen-mt-image-2.0；仅输出 PNG）
+ *   qwen   -> 阿里云百炼 Qwen-Image 系列（默认 qwen-image-2.1-pro，另有 qwen-image-3.0 /
+ *             qwen-image-3.0-pro / qwen-image-2.1-turbo / qwen-mt-image-2.0；仅输出 PNG）
  *
  * 厂商选择优先级：--provider > 环境变量 T2I_PROVIDER > openai
  *
@@ -21,7 +21,7 @@ import { join } from "node:path";
 
 const PROVIDERS = {
   openai: { model: "gpt-image-2.5-sunburst", format: "webp", keyEnv: "OPENAI_API_KEY" },
-  qwen: { model: "qwen-image-3.0", format: "png", keyEnv: "DASHSCOPE_API_KEY" },
+  qwen: { model: "qwen-image-2.1-pro", format: "png", keyEnv: "DASHSCOPE_API_KEY" },
 };
 const FORMATS = ["webp", "png", "jpeg"];
 const QUALITIES = ["low", "medium", "high", "auto"];
