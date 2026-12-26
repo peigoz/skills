@@ -9,7 +9,7 @@
  *
  * 用法：
  *   node generate.mjs "提示词" [--provider openai|qwen] [--model NAME] [--size WxH]
- *       [--quality low] [--format webp] [--n 1] [--out DIR]
+ *       [--quality low] [--format webp] [--n 1] [--out DIR] [--slug NAME]
  *
  * 环境变量：
  *   OPENAI_API_KEY / OPENAI_BASE_URL        openai 厂商
@@ -46,7 +46,7 @@ for (let i = 0; i < argv.length; i++) {
   }
   if (argv[i].startsWith("--")) {
     const name = argv[i].slice(2);
-    if (!["provider", "model", "size", "quality", "format", "n", "out"].includes(name)) fail(`未知选项 --${name}`);
+    if (!["provider", "model", "size", "quality", "format", "n", "out", "slug"].includes(name)) fail(`未知选项 --${name}`);
     opts[name] = argv[++i];
   } else {
     positional.push(argv[i]);
@@ -163,7 +163,9 @@ function slugify(prompt, max = 30, maxWords = 5) {
   return kept.join("-") || "image";
 }
 
-const slug = slugify(prompt);
+const slug = opts.slug
+  ? opts.slug.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || slugify(prompt)
+  : slugify(prompt);
 const d = new Date();
 const p2 = (x) => String(x).padStart(2, "0");
 const stamp = `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}`;
