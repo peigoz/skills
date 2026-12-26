@@ -52,6 +52,7 @@ frontmatter（`title`、`date`、`tags`、`isShowComments`、`publish` 等）不
 - 并列观点用列表，每项加粗关键词开头：`- **开发效率**：可以同时处理多个任务……`。
 - 对比、执行过程演示用表格。
 - 注意事项用 `::: warning` / `::: tip` 容器。
+- **外部技术文章引用**：正文提到外部文章、论文、报告或官方文档时，优先把名称做成文字链接（如 `[The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)`），别留裸标题；URL 从正文或文末 `::: info 参考资料` 里已有链接取，查不到不编造、只在报告里提醒，文末参考资料列表照旧保留。
 - essay 类段首 `&emsp;&emsp;` 缩进：**跟随原文**——原文有就保留，原文没有就不加。
 - 空格、空行、断行等排版修复的完整规则见下节「排版修复」。
 
