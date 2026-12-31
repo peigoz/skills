@@ -21,7 +21,7 @@ node scripts/generate.mjs "<中文提示词>" [--slug 语义文件名]
 
 | | openai | qwen（阿里云百炼） |
 |---|---|---|
-| 默认模型 | `gpt-image-2.5-sunburst` | `qwen-image-2.1-pro`（另有 `qwen-image-3.0` / `qwen-image-3.0-pro` / `qwen-image-2.1-turbo`，`--model` 切换） |
+| 默认模型 | `gpt-image-2.5-sunburst` | `qwen-image-2.1-pro`（另有 `qwen-image-3.5` / `qwen-image-3.0` / `qwen-image-3.0-pro` / `qwen-image-2.1-turbo`，`--model` 切换） |
 | 密钥 | `OPENAI_API_KEY` | `DASHSCOPE_API_KEY` |
 | 中转地址 | `OPENAI_BASE_URL` | `DASHSCOPE_BASE_URL`（模型/Key/URL 须同地域） |
 | 格式 | webp（默认）/ png / jpeg | **仅 png** |
@@ -74,7 +74,7 @@ node scripts/generate.mjs "<中文提示词>" [--slug 语义文件名]
 ## 故障处理
 
 - 脚本失败时会把 HTTP 状态和 API 错误体打印到 stderr：401 是密钥无效，429 是配额/限流，400 多为参数或内容审核问题。
-- `model not found`：默认型号可能未对该账户开放，用 `--model` 换成可用的（openai 侧如 `gpt-image-1`，qwen 侧 `qwen-image-3.0-pro` / `qwen-image-2.1-pro` / `qwen-image-2.1-turbo` / `qwen-mt-image-2.0`）。
+- `model not found`：默认型号可能未对该账户开放，用 `--model` 换成可用的（openai 侧如 `gpt-image-1`，qwen 侧 `qwen-image-3.5` / `qwen-image-3.0-pro` / `qwen-image-2.1-pro` / `qwen-image-2.1-turbo`）。
 - qwen 报地域错误：`DASHSCOPE_BASE_URL` 与 Key 的开通地域不一致，改为对应地域端点。
 - 网络错误：Node fetch 不读 `HTTPS_PROXY`，需代理时设置对应的 `*_BASE_URL` 指向可直达的中转地址。
 - 缺密钥：告诉用户需要创建并 export 哪个环境变量，不要自己编造密钥。
